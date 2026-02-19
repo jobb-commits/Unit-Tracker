@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BSCCS Unit Tracker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+    h1 {
+        text-align: center;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+    th {
+        background: #f2f2f2;
+    }
+    #progress {
+        margin-top: 20px;
+        font-weight: bold;
+        text-align: center;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<h1>BSCCS Unit Completion Tracker</h1>
+
+<table>
+<thead>
+<tr>
+<th>Done</th>
+<th>Code</th>
+<th>Course Title</th>
+</tr>
+</thead>
+<tbody id="unitTable"></tbody>
+</table>
+
+<div id="progress">Progress: 0%</div>
+
+<script>
+
+const units = [
+["ABCU001","Research Methodology"],
+["BBM1201","Principles of Management"],
+["BEG2112","Digital Electronics and Devices"],
+["BEG4203","Embedded Systems"],
+["BIT1101","Computer Architecture"],
+["BIT1106","Introduction to Computer Application Packages"],
+["BIT1112","Introduction to Computer Systems"],
+["BIT1201","Database Systems"],
+["BIT2102","Fundamentals of Internet"],
+["BIT2118","Scientific Computing"],
+["BIT2201","Computer Programming Methodology"],
+["BIT2203","Data Structure and Algorithms"],
+["BIT2206","Systems Analysis and Design"],
+["BIT3101","Software Engineering"],
+["BIT3102","Event Driven Programming"],
+["BIT3106","Object Oriented Programming"],
+["BIT3107","Database Systems II"],
+["BIT3205","Business Systems Simulation and Modeling"],
+["BIT3206","ICT Project Management"],
+["BIT3209","Design and Analysis of Algorithm"],
+["BIT4102","Computer Graphics"],
+["BIT4104","Security and Cryptography"],
+["BIT4108","Information Systems Audit"],
+["BIT4122","Telecommunication Switching and Transmission Systems"],
+["BIT4202","Artificial Intelligence"],
+["BIT4204","E-Commerce"],
+["BIT4209","Distributed Systems"],
+["BMA1102","Calculus I"],
+["BMA1104","Probability and Statistics I"],
+["BMA1202","Discrete Mathematics"],
+["BMA2102","Probability and Statistics II"],
+["BMA2208","Linear Algebra"],
+["BPY1101","Basic Electricity and Optics"],
+["BUCU007","Communication Skills and Academic Writing"],
+["BUCU009","Climate Change and Development"],
+["BUCU011","Health Literacy"],
+["BIT3105","Management Information Systems"],
+["BIT3224","Computing Projects Development Approaches"],
+["BIT3227","Data Science"],
+["BIT3228","Machine Learning"],
+["BIT3231","Information Systems Audit II"],
+["BIT3232","Digital Forensics"],
+["BUCU010","Entrepreneurial Mindset and Financial Literacy"],
+["BIT4133","Natural Language Processing with Deep Learning"],
+["BIT4138","Advanced Cryptography"],
+["BIT4219","Cloud Computing"],
+["BIT4220","Assembly Programming"],
+["BIT4221","Legal and Ethical Issues in Computing"]
+];
+
+const tableBody = document.getElementById("unitTable");
+const progressText = document.getElementById("progress");
+
+units.forEach((unit, index) => {
+    const row = document.createElement("tr");
+
+    const checkboxCell = document.createElement("td");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = localStorage.getItem("unit_" + index) === "true";
+
+    checkbox.addEventListener("change", () => {
+        localStorage.setItem("unit_" + index, checkbox.checked);
+        updateProgress();
+    });
+
+    checkboxCell.appendChild(checkbox);
+
+    const codeCell = document.createElement("td");
+    codeCell.textContent = unit[0];
+
+    const titleCell = document.createElement("td");
+    titleCell.textContent = unit[1];
+
+    row.appendChild(checkboxCell);
+    row.appendChild(codeCell);
+    row.appendChild(titleCell);
+
+    tableBody.appendChild(row);
+});
+
+function updateProgress() {
+    const checkboxes = document.querySelectorAll("input[type='checkbox']");
+    let completed = 0;
+
+    checkboxes.forEach(box => {
+        if (box.checked) completed++;
+    });
+
+    const percentage = Math.round((completed / units.length) * 100);
+    progressText.textContent = "Progress: " + percentage + "%";
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
+
