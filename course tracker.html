@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BSCCS Official Unit Tracker</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+h1 {
+    text-align: center;
+}
+h2 {
+    margin-top: 30px;
+}
+.unit {
+    margin: 5px 0;
+}
+#progress {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+.section {
+    padding: 10px;
+    border: 1px solid #ccc;
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>BSCCS Official Completion Tracker</h1>
+
+<div id="content"></div>
+
+<div id="progress">Progress: 0%</div>
+
+<script>
+
+const structure = {
+
+"Year 1 Semester 1": [
+"BUCU007 Communication Skills And Academic Writing",
+"BIT1102 Introduction to Computer Programming and Algorithms",
+"BPY1101 Basic Electricity and Optics",
+"BMA1202 Discrete Mathematics",
+"BIT1112 Introduction to Computer Systems",
+"BIT2102 Fundamentals of Internet",
+"BMA2208 Linear Algebra"
+],
+
+"Year 1 Semester 2": [
+"BMA1102 Calculus I",
+"BIT1101 Computer Architecture",
+"BIT2206 System Analysis and Design",
+"BIT2203 Data Structures and Algorithms",
+"BMA1104 Probability and Statistics I",
+"BEG2112 Digital Electronic and Logic",
+"BIT1210 Physics for Computing Systems"
+],
+
+"Year 2 Semester 1": [
+"BUCU011 Health Literacy",
+"BIT2204 Data Communication and Networks",
+"BIT1201 Database Systems",
+"BIT1202 Introduction to Web Design",
+"BMA2102 Probability and Statistics II",
+"BIT2104 Operating Systems",
+"BIT1208 Structured Programming"
+],
+
+"Year 2 Semester 2": [
+"BUCU010 Entrepreneurial Mindset And Financial Literacy",
+"BIT3202 Internet Programming",
+"BIT2215 Elements of Automate Theory",
+"BIT3102 Event Driven Programming",
+"BEG4203 Embedded Systems Design",
+"BIT3105 Management Information Systems",
+"BIT3201 Object Oriented Analysis and Design"
+],
+
+"Year 3 Semester 1": [
+"BIT3101 Software Engineering",
+"BIT3136 Network Administration and Configuration",
+"BIT3106 Object Oriented Programming I",
+"BIT3209 Design Analysis of Algorithms",
+"BIT3206 ICT Project Management",
+"BIT4108 Information Systems Audit",
+"ABCU001 Research Methodology",
+"BIT4104 Security and Cryptography"
+],
+
+"Year 3 Semester 2": [
+"BIT3224 Computing Projects Development Approaches",
+"BIT2205 Object Oriented Programming II",
+"BIT3205 Business System Simulations and Modeling",
+"BIT2118 Scientific Computing",
+"BIT4204 E-Commerce",
+"BIT3107 Database Systems II"
+],
+
+"Industrial Attachment": [
+"ABCU003 Industrial Attachment"
+],
+
+"Year 4 Semester 1": [
+"BIT4101 Business Data Mining and Warehousing",
+"BIT4202 Artificial Intelligence",
+"BIT4103 Human Computer Interaction",
+"BIT3208 Advanced Web Design and Development",
+"BIT3224 Computing Projects and Approaches"
+],
+
+"Year 4 Semester 2": [
+"BIT4209 Distributed Systems",
+"BIT4102 Computer Graphics",
+"BIT4219 Cloud Computing",
+"BIT4122 Telecommunication Switching and Transmission Systems",
+"BIT4214 Assembly Programming",
+"BIT4221 Legal and Ethical Issues in Computing",
+"ABCU002 Research Project"
+]
+
+};
+
+const content = document.getElementById("content");
+let totalUnits = 0;
+
+Object.keys(structure).forEach(section => {
+
+    const div = document.createElement("div");
+    div.className = "section";
+
+    const heading = document.createElement("h2");
+    heading.textContent = section;
+    div.appendChild(heading);
+
+    structure[section].forEach(unit => {
+
+        totalUnits++;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "unit";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = unit;
+        checkbox.checked = localStorage.getItem(unit) === "true";
+
+        checkbox.addEventListener("change", () => {
+            localStorage.setItem(unit, checkbox.checked);
+            updateProgress();
+        });
+
+        const label = document.createElement("label");
+        label.htmlFor = unit;
+        label.textContent = " " + unit;
+
+        wrapper.appendChild(checkbox);
+        wrapper.appendChild(label);
+
+        div.appendChild(wrapper);
+    });
+
+    content.appendChild(div);
+});
+
+function updateProgress() {
+    const boxes = document.querySelectorAll("input[type='checkbox']");
+    let done = 0;
+
+    boxes.forEach(box => {
+        if (box.checked) done++;
+    });
+
+    const percent = Math.round((done / totalUnits) * 100);
+    document.getElementById("progress").textContent = "Progress: " + percent + "%";
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
